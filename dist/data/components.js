@@ -252,7 +252,8 @@ const CATEGORY_MAP = {
     "trading-candle": "effect",
     "acodibg": "effect",
     "ring-image": "image-interaction",
-    "gradient-ascii": "particles-background"
+    "gradient-ascii": "particles-background",
+    "deal-wheel": "image-interaction"
 };
 // id -> common dependencies
 const DEPENDENCIES_MAP = {
@@ -434,6 +435,7 @@ const DEPENDENCIES_MAP = {
     'acodibg': ["react", "framer-motion"],
     'ring-image': ["react", "framer-motion"],
     'gradient-ascii': ["react", "three"],
+    'deal-wheel': ["react", "framer-motion"],
 };
 function humanizeId(id) {
     return id
