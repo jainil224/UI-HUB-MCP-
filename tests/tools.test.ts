@@ -239,6 +239,41 @@ describe('MCP Tools', () => {
     expect(data.error).toBe('PROMPTS_NOT_FOUND');
   });
 
+  it('get_codex_prompt returns a premium error for free users', async () => {
+    const result = await tool('get_codex_prompt').handler({ componentId: 'target-cursor' }, { user: freeUser });
+    expect(result.isError).toBe(true);
+    const data = parse(result);
+    expect(data.error).toBe('PREMIUM_ACCESS_REQUIRED');
+  });
+
+  it('get_codex_prompt returns the generated contract for pro users', async () => {
+    const result = await tool('get_codex_prompt').handler({ componentId: 'target-cursor' }, { user: proUser });
+    expect(result.isError).toBeFalsy();
+    const data = parse(result);
+    expect(data.system).toBe('codex');
+    expect(data.prompt).toContain('# CODEX BUILD TASK');
+    expect(data.prompt).toContain('```tsx');
+  });
+
+  it('get_codex_prompt embeds the component source verbatim', async () => {
+    const result = await tool('get_codex_prompt').handler({ componentId: 'target-cursor' }, { user: proUser });
+    const data = parse(result);
+    const code = await componentService.getComponentCode('target-cursor');
+    expect(data.prompt).toContain(code);
+  });
+
+  it('get_codex_prompt reports unknown components', async () => {
+    const result = await tool('get_codex_prompt').handler({ componentId: 'does-not-exist' }, { user: proUser });
+    expect(result.isError).toBe(true);
+    expect(parse(result).error).toBe('COMPONENT_NOT_FOUND');
+  });
+
+  it('get_codex_prompt validates componentId', async () => {
+    const result = await tool('get_codex_prompt').handler({ componentId: '' }, { user: proUser });
+    expect(result.isError).toBe(true);
+    expect(parse(result).error).toBe('VALIDATION_ERROR');
+  });
+
   it('get_template_source returns premium error for free users', async () => {
     const result = await tool('get_template_source').handler({ templateId: 'tars-protocol' }, { user: freeUser });
     expect(result.isError).toBe(true);

@@ -256,7 +256,10 @@ const CATEGORY_MAP = {
     "deal-wheel": "image-interaction",
     "terminal-ui": "loader",
     "flowing-blue-background": "background",
-    "acoding": "scroll"
+    "acoding": "scroll",
+    "fluid-type": "text",
+    "coding": "scroll",
+    "tunnel-scroll": "image-interaction"
 };
 // id -> common dependencies
 const DEPENDENCIES_MAP = {
@@ -442,6 +445,9 @@ const DEPENDENCIES_MAP = {
     'terminal-ui': ["react"],
     'flowing-blue-background': ["react"],
     'acoding': ["react", "framer-motion"],
+    'fluid-type': ["react", "framer-motion"],
+    'coding': ["react", "framer-motion"],
+    'tunnel-scroll': ["react", "framer-motion"],
 };
 function humanizeId(id) {
     return id
