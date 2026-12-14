@@ -260,7 +260,8 @@ const CATEGORY_MAP = {
     "acoding": "scroll",
     "fluid-type": "text",
     "coding": "scroll",
-    "tunnel-scroll": "image-interaction"
+    "tunnel-scroll": "image-interaction",
+    "cosmic-rosette": "interactive-background"
 };
 // id -> common dependencies
 const DEPENDENCIES_MAP = {
@@ -450,6 +451,7 @@ const DEPENDENCIES_MAP = {
     'fluid-type': ["react", "framer-motion"],
     'coding': ["react", "framer-motion"],
     'tunnel-scroll': ["react", "framer-motion"],
+    'cosmic-rosette': ["react", "three", "@react-three/fiber", "@react-three/drei"],
 };
 function humanizeId(id) {
     return id
