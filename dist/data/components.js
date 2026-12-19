@@ -254,15 +254,20 @@ const CATEGORY_MAP = {
     "trading-candle": "effect",
     "acodibg": "effect",
     "ring-image": "image-interaction",
+    "acoding-mesh-drift-gradient": "gradient",
+    "acoding-gradient-bars": "gradient",
+    "blue-mesh-gradient-background": "gradient",
+    "corner-grain-gradient": "gradient",
+    "acoding-gradient": "gradient",
     "gradient-ascii": "particles-background",
     "deal-wheel": "image-interaction",
     "terminal-ui": "loader",
-    "flowing-blue-background": "background",
+    "flowing-blue-background": "gradient",
     "acoding": "scroll",
     "fluid-type": "text",
     "coding": "scroll",
     "tunnel-scroll": "image-interaction",
-    "cosmic-rosette": "interactive-background"
+    "cosmic-rosette": "gradient"
 };
 // id -> common dependencies
 const DEPENDENCIES_MAP = {
@@ -445,6 +450,11 @@ const DEPENDENCIES_MAP = {
     'trading-candle': ["react", "framer-motion"],
     'acodibg': ["react", "framer-motion"],
     'ring-image': ["react", "framer-motion"],
+    'acoding-mesh-drift-gradient': ["react"],
+    'acoding-gradient-bars': ["react"],
+    'blue-mesh-gradient-background': ["react"],
+    'corner-grain-gradient': ["react"],
+    'acoding-gradient': ["react"],
     'gradient-ascii': ["react", "three"],
     'deal-wheel': ["react", "framer-motion"],
     'terminal-ui': ["react"],
@@ -453,7 +463,7 @@ const DEPENDENCIES_MAP = {
     'fluid-type': ["react", "framer-motion"],
     'coding': ["react", "framer-motion"],
     'tunnel-scroll': ["react", "framer-motion"],
-    'cosmic-rosette': ["react", "three", "@react-three/fiber", "@react-three/drei"],
+    'cosmic-rosette': ["react"],
 };
 function humanizeId(id) {
     return id
