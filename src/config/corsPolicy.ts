@@ -45,6 +45,8 @@ export const DEFAULT_ALLOWED_ORIGINS: readonly string[] = Object.freeze([
   'http://localhost:5173',
   'http://localhost:3000',
   'http://localhost:3001',
+  'http://localhost:4175',
+  'http://127.0.0.1:4175',
   // New primary domain
   'https://www.uihub.codes',
   'https://uihub.codes',
@@ -138,6 +140,8 @@ export function buildCorsOptions(options: BuildCorsOptions = {}): CorsOptions {
       'MCP-Protocol-Version',
       'MCP-Session-Id',
       'Mcp-Session-Id',
+      'X-CSRF-Token',
+      'x-csrf-token',
     ],
     exposedHeaders: ['Mcp-Session-Id', 'MCP-Session-Id'],
   };
